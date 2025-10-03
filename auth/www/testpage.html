@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frappe JWT Test</title>
+</head>
+<body>
+    <h1>Testing Frappe JWT Authentication</h1>
+
+    <div>
+        <button onclick="testPublicAPI()">Test Public API</button>
+        <button onclick="testProtectedAPI()">Test Protected API</button>
+        <button onclick="testProfileAPI()">Test Profile API</button>
+    </div>
+
+    <script>
+        // Replace this with the token you get from verify_otp API
+        const token = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjoicmFodWxAc21pbGVib3RzLmNvbSIsImV4cCI6MTc1OTU2NjA2Mn0.1MEEaE4OBuTBd6lumtriNKZAbofxz9n--GQX_jd8alQ';
+        
+        async function testPublicAPI() {
+            try {
+                const response = await fetch("http://localhost:8000/api/method/auth.request_login_otp", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        mobile_no: "9876543210"
+                    })
+                });
+                const data = await response.json();
+                console.log("Public API Response:", data);
+            } catch (error) {
+                console.error("Public API Error:", error);
+            }
+        }
+
+        async function testProtectedAPI() {
+            if (!token) {
+                alert("Please set the JWT token first");
+                return;
+            }
+
+            try {
+                const response = await fetch("http://localhost:8000/api/method/auth.list_customers", {
+                    method: "GET",
+                    headers: {
+                        "Authorization": "Bearer " + token,
+                        "Content-Type": "application/json"
+                    }
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                console.log("Protected API Response:", data);
+            } catch (error) {
+                console.error("Protected API Error:", error);
+            }
+        }
+
+        async function testProfileAPI() {
+            if (!token) {
+                alert("Please set the JWT token first");
+                return;
+            }
+
+            try {
+                const response = await fetch("http://localhost:8000/api/method/auth.list_customers", {
+                    method: "GET",
+                    headers: {
+                        "Authorization": "Bearer " + token,
+                        "Content-Type": "application/json"
+                    }
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                console.log("Profile API Response:", data);
+            } catch (error) {
+                console.error("Profile API Error:", error);
+            }
+        }
+    </script>
+</body>
+</html>
