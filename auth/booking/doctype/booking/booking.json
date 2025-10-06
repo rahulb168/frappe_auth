@@ -1,0 +1,64 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-10-06 11:35:23.359311",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "booking_id",
+  "game_type",
+  "no_of_players",
+  "game_name"
+ ],
+ "fields": [
+  {
+   "fieldname": "booking_id",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Booking Id",
+   "reqd": 1
+  },
+  {
+   "fieldname": "game_type",
+   "fieldtype": "Data",
+   "label": "Game Type"
+  },
+  {
+   "fieldname": "no_of_players",
+   "fieldtype": "Data",
+   "label": "No. Of Players"
+  },
+  {
+   "fieldname": "game_name",
+   "fieldtype": "Data",
+   "label": "Game Name"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-10-06 13:47:59.885197",
+ "modified_by": "rahul@smilebots.com",
+ "module": "Booking",
+ "name": "Booking",
+ "owner": "rahul@smilebots.com",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
